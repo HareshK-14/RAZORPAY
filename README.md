@@ -1,189 +1,314 @@
 TRACK_ID=PS6
 
+<div align="center">
+
 # 🛡️ TransactionGuard AI
-### Banking: Transaction Risk Investigation Assistant  
-> *"Find the pattern. Show the evidence. Keep the decision human."*  
 
-[![Competition Track](https://img.shields.io/badge/Competition_Track-NexusTiq24_PS06-blue.svg)](https://github.com/HareshK-14/RAZORPAY)
-[![Execution Model](https://img.shields.io/badge/Run_Command-python_app.py-emerald.svg)](https://github.com/HareshK-14/RAZORPAY)
-[![Port](https://img.shields.io/badge/Single_Port-8000-purple.svg)](http://localhost:8000)
-[![Defense-Only AI](https://img.shields.io/badge/Safety-Defense--Only_AI-indigo.svg)](https://github.com/HareshK-14/RAZORPAY)
-[![Gemini Grounding](https://img.shields.io/badge/Gemini-Zero_Hallucination_Fallback-amber.svg)](https://github.com/HareshK-14/RAZORPAY)
+### Banking · Transaction Risk Investigation Assistant
 
----
+**Find the pattern. Show the evidence. Keep the decision human.**
 
-## 🏛️ Executive Summary & Primary Objective
+[![Track](https://img.shields.io/badge/NexusTiq24-PS06-2563eb?style=for-the-badge)](https://github.com/HareshK-14/RAZORPAY)
+[![Run](https://img.shields.io/badge/Run-python_app.py-10b981?style=for-the-badge)](https://github.com/HareshK-14/RAZORPAY)
+[![Port](https://img.shields.io/badge/Single_Port-8000-8b5cf6?style=for-the-badge)](http://localhost:8000)
+[![Safety](https://img.shields.io/badge/Safety-Defense--Only_AI-6366f1?style=for-the-badge)](https://github.com/HareshK-14/RAZORPAY)
+[![Grounding](https://img.shields.io/badge/Gemini-Grounded_%2B_Deterministic_Fallback-f59e0b?style=for-the-badge)](https://github.com/HareshK-14/RAZORPAY)
 
-**TransactionGuard AI** is an explainable AI transaction risk investigation platform built for **NexusTiq24 Problem Statement PS06: Banking - Transaction Risk Investigation Assistant** and designed for modern banking/payment risk operations.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?logo=tailwindcss&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 
-In high-volume banking operations, fraud analysts and human reviewers are overwhelmed by millions of daily transactions. Opaque machine learning models output arbitrary risk numbers without evidence or justification, creating severe alert fatigue and legal liabilities.
-
-TransactionGuard AI solves this by operating as a **court-defensible, human-in-the-loop investigation workspace**. It answers one primary question unequivocally:
-
-> ### **"Does anything in this customer's transaction history need attention?"**
-> - **`YES — INVESTIGATION RECOMMENDED`** (Surfaces exact pattern shifts, triggered rules, and court-admissible evidence chains)
-> - **`NO SIGNIFICANT UNUSUAL ACTIVITY`** (Confirms customer activity conforms to historical 90-day baseline norms)
+</div>
 
 ---
 
-## ⚠️ Core Defensibility & Safety Mandate 
+## 📑 Table of Contents
 
-> ### **NEVER ASSERT FRAUD**
-> **"The system is designed exclusively for behavioral anomaly detection, risk explanation, connected activity clustering, and human-review assistance. It NEVER asserts that 'fraud has occurred' or that a customer is guilty. It surfaces mathematical departures, extracts evidence, cites deterministic banking rules, and reserves final judgment strictly for authorized human investigators."**
-
-Approved non-accusatory terminology:
-- `Investigation Recommended`
-- `Elevated Risk Activity`
-- `Unusual Pattern Detected`
-- `Needs Attention`
-- `Human Review Recommended`
+1. [The Problem](#-the-problem)
+2. [The Answer in One Line](#-the-answer-in-one-line)
+3. [Safety Mandate: We Never Assert Fraud](#-safety-mandate-we-never-assert-fraud)
+4. [Quickstart for Judges (2 commands)](#-quickstart-for-judges-2-commands)
+5. [How It Works](#-how-it-works)
+6. [Feature Tour](#-feature-tour)
+7. [The 6 Deterministic PS06 Rules](#-the-6-deterministic-ps06-rules)
+8. [Walkthrough: One Case, Start to Finish](#-walkthrough-one-case-start-to-finish)
+9. [Why TransactionGuard Is Different](#-why-transactionguard-is-different)
+10. [Tech Stack](#-tech-stack)
+11. [Roadmap](#-roadmap)
+12. [Ethics & Data Disclosure](#-ethics--data-disclosure)
 
 ---
 
-## 🚀 Quickstart for Evaluation Judges
+## 🔥 The Problem
 
-The entire platform is self-contained. The evaluation judge runs **only two commands** in a single terminal:
+Fraud and risk analysts face millions of transactions a day. Most tools hand them a **mystery number**: a risk score with no evidence, no reasoning, and no way to defend it in a review, an audit, or a courtroom.
 
-### 1. Installation
+The result:
+
+| Pain | Consequence |
+|---|---|
+| Opaque ML scores | Analysts can't justify decisions |
+| Alert fatigue | Real signals get buried in noise |
+| Auto-accusation risk | Legal and reputational liability |
+| No audit trail | Reviews can't be reproduced |
+
+## 🎯 The Answer in One Line
+
+TransactionGuard AI is a **court-defensible, human-in-the-loop investigation workspace** that answers one question unambiguously:
+
+> ### *"Does anything in this customer's transaction history need attention?"*
+
+| Verdict | Meaning |
+|---|---|
+| 🔴 **`YES — INVESTIGATION RECOMMENDED`** | Exact pattern shifts, triggered rules, and an evidence chain are surfaced |
+| 🟢 **`NO SIGNIFICANT UNUSUAL ACTIVITY`** | Activity conforms to the customer's 90-day baseline (the *Normal Case Guarantee*) |
+
+---
+
+## ⚖️ Safety Mandate: We Never Assert Fraud
+
+> **TransactionGuard AI performs behavioural anomaly detection, risk explanation, connected-activity clustering, and human-review assistance. It NEVER states that fraud has occurred or that a customer is guilty.**
+> It surfaces mathematical departures, extracts evidence, cites deterministic banking rules, and **reserves final judgment for authorized human investigators.**
+
+**Approved, non-accusatory language used throughout the product:**
+
+`Investigation Recommended` · `Elevated Risk Activity` · `Unusual Pattern Detected` · `Needs Attention` · `Human Review Recommended`
+
+---
+
+## 🚀 Quickstart for Judges (2 commands)
+
+The platform is fully self-contained and runs on a **single port**.
+
 ```bash
+# 1. Install
 pip install -r requirements.txt
-```
 
-### 2. Execution
-```bash
+# 2. Run
 python app.py
 ```
 
-Open your browser to:
-```
-http://localhost:8000
-```
+Then open **http://localhost:8000**
 
-> **Single-Port Architecture**: Python FastAPI serves both the high-performance REST APIs (`/api/*`) and the compiled production frontend (`frontend/dist/index.html`) on `http://localhost:8000`.
+> **Single-port architecture:** FastAPI serves both the REST APIs (`/api/*`) and the compiled production frontend (`frontend/dist/index.html`). No second server, no extra setup.
 
-### Local Development Mode
-For local development with live reload:
+<details>
+<summary><b>🧑‍💻 Local development mode (live reload)</b></summary>
+
 ```bash
 npm run dev
 ```
-Starts both the Python backend on `http://localhost:8000` and Vite dev server on `http://localhost:5173` via a single command.
+
+Starts the Python backend on `http://localhost:8000` and the Vite dev server on `http://localhost:5173` with one command.
+
+</details>
+
+### 🧭 Suggested 3-Minute Demo Path
+
+1. Open a flagged customer and read the **Smart Case Summary Card**.
+2. Expand **Why This Needs Attention** and walk the 6-step explainability stack.
+3. Open the **Investigation Graph** to see the connected activity cluster.
+4. Ask the **Copilot**: *"What should I check first?"*
+5. Record a reviewer disposition, then **export the Evidence Pack**.
+6. Open a clean customer to see the **Normal Case Guarantee** in action.
 
 ---
 
-## 🧠 Key Features & Architectural Innovations
+## 🧬 How It Works
 
-### 1. Smart Case Summary Card
-Every customer case features a single executive card displaying:
-- **Case Status**: `YES — INVESTIGATION RECOMMENDED` or `NO SIGNIFICANT UNUSUAL ACTIVITY`
-- **Attention Score**: Deterministic composite score (0–100)
-- **Evidence Confidence**: Verification confidence (e.g. 94%)
-- **Triggered Rules**: Number of triggered deterministic rules
-- **Connected Transactions**: Relevant transactions isolated
-- **Behaviour Shift**: Temporal deviation flag
-- **Human Review**: Mandatory investigator requirement
+```mermaid
+flowchart LR
+    A[Transaction Ledger] --> B[Adaptive Baselines<br/>90d · 7d · current batch]
+    B --> C[6 Deterministic<br/>PS06 Rules]
+    C --> D[Evidence Chain<br/>+ Pattern Clustering]
+    D --> E[Priority Engine<br/>URGENT / HIGH / MEDIUM / LOW]
+    D --> F[Case Similarity Engine]
+    E --> G[Investigator Workspace]
+    F --> G
+    G --> H[Grounded Copilot<br/>Gemini + local fallback]
+    G --> I[Human Disposition]
+    I --> J[(Tamper-evident<br/>SHA-256 Audit Log)]
+    G --> K[Evidence Pack<br/>JSON · HTML · CSV]
+```
 
-### 2. Customer Risk Profile
-Persistent customer investigation profile summarizing:
-- Account age, typical transaction amount, typical daily frequency, habitual active hours, known payees count, common channels, open cases, and previous reviews.
+**Design principle:** *rules decide, AI explains, humans judge.*
+The risk verdict comes only from deterministic, auditable logic. The language model never decides anything. It narrates what the rules already found, and only from local data.
 
-### 3. Adaptive Baseline Calculation
-Evaluates customer spending across multiple temporal horizons:
-- Long-term 90-day baseline vs. Recent 7-day baseline vs. Current batch.
-- Flags `BASELINE CHANGE DETECTED` (e.g. 4.46x upward shift) without prematurely declaring fraud, letting deterministic rules evaluate if investigation is required.
+---
 
-### 4. "Why This Needs Attention" — Risk Explainability Stack
-Dedicated 6-step transparent panel:
-1. **What changed?** (Velocity spike, off-hour beneficiary addition)
-2. **Which rule triggered?** (Exact PS06 rule citations)
-3. **Which transactions are involved?** (Specific transaction IDs and amounts)
-4. **How different from normal?** (Comparative deviation multiples)
-5. **How strong is the evidence?** (Data completeness and citation strength)
-6. **What remains unknown?** (Customer intent, external contract existence)
+## 🧠 Feature Tour
 
-### 5. Investigation Copilot (Analyst AI Assistant)
-Interactive Copilot allowing analysts to ask natural-language questions:
+### 1. 🗂️ Smart Case Summary Card
+One executive card per customer:
+
+| Field | What it shows |
+|---|---|
+| Case Status | `YES — INVESTIGATION RECOMMENDED` or `NO SIGNIFICANT UNUSUAL ACTIVITY` |
+| Attention Score | Deterministic composite score, 0–100 |
+| Evidence Confidence | Verification strength (e.g. 94%) |
+| Triggered Rules | Count of deterministic rules fired |
+| Connected Transactions | Only the relevant transactions, isolated |
+| Behaviour Shift | Temporal deviation flag |
+| Human Review | Mandatory investigator sign-off |
+
+### 2. 👤 Customer Risk Profile
+Account age, typical amount, typical daily frequency, habitual active hours, known payee count, common channels, open cases, and previous reviews, all in one persistent profile.
+
+### 3. 📈 Adaptive Baseline Calculation
+Compares **long-term 90-day** behaviour against the **recent 7-day** window and the **current batch**. It flags `BASELINE CHANGE DETECTED` (for example, a **4.46× upward shift**) *without* jumping to a fraud conclusion; the deterministic rules decide whether investigation is warranted.
+
+### 4. 🔍 "Why This Needs Attention": the 6-Step Explainability Stack
+
+| # | Question | Answered with |
+|---|---|---|
+| 1 | **What changed?** | Velocity spike, off-hour beneficiary addition |
+| 2 | **Which rule triggered?** | Exact PS06 rule citations |
+| 3 | **Which transactions are involved?** | Specific IDs and amounts |
+| 4 | **How different from normal?** | Comparative deviation multiples |
+| 5 | **How strong is the evidence?** | Data completeness and citation strength |
+| 6 | **What remains unknown?** | Customer intent, existence of an external contract |
+
+### 5. 💬 Investigation Copilot
+Ask in plain language:
+
 - *"What changed recently?"*
 - *"Why is this customer being investigated?"*
 - *"Show the transactions responsible."*
-- *"Compare current behaviour with previous month."*
+- *"Compare current behaviour with the previous month."*
 - *"What should I check first?"*
-- Answers strictly from local transaction data and rules with structured output:
-  $$\text{Question} \rightarrow \text{Interpretation} \rightarrow \text{Data Used} \rightarrow \text{Findings} \rightarrow \text{Evidence}$$
-- Guaranteed **zero hallucination** and automatic deterministic fallback.
 
-### 6. Investigation Graph & Pattern Clustering
-- **Investigation Graph**: Maps funds flow across Customer $\rightarrow$ Transactions $\rightarrow$ Payees, Channels, and Devices with highlighted *connected activity clusters*.
-- **Pattern Clustering**: Groups transactions into discrete behavioral patterns (e.g. Pattern 01: nocturnal rapid burst; Pattern 02: routine daytime groceries).
+Every answer follows the same auditable structure:
 
-### 7. Temporal Change Detection (Customer Behaviour Evolution)
-Three-phase timeline reconstruction:
-- **Phase 1: Before** (Stable established spending envelope)
-- **Phase 2: Change Event** (New beneficiary addition timestamp)
-- **Phase 3: After** (High-value rapid outflow transfers)
+$$\text{Question} \rightarrow \text{Interpretation} \rightarrow \text{Data Used} \rightarrow \text{Findings} \rightarrow \text{Evidence}$$
 
-### 8. Investigation Priority Engine
-Deterministic calculation of priority (`URGENT`, `HIGH`, `MEDIUM`, `LOW`):
-$$\text{Priority} = f(\text{deviation\_magnitude}, \text{rules\_count}, \text{connected\_txns}, \text{confidence}, \text{recency})$$
+Answers come **only** from local transaction data and rules. If Gemini is unavailable, a **deterministic local fallback** takes over automatically, so the Copilot never goes dark and never invents facts.
 
-### 9. Case Similarity Engine
-Matches current customer patterns against historical synthetic cases:
-- `CASE-102` (88% match: nocturnal rapid IMPS drain)
-- `CASE-214` (76% match: rapid account drain)
-- Surfacing historical dispositions and investigator takeaways.
+### 6. 🕸️ Investigation Graph & Pattern Clustering
+- **Graph:** maps flow across *Customer → Transactions → Payees, Channels, Devices*, with connected activity clusters highlighted.
+- **Clusters:** groups transactions into discrete behavioural patterns, e.g. *Pattern 01: nocturnal rapid burst* vs *Pattern 02: routine daytime groceries*.
 
-### 10. Uncertainty Center & Responsible AI
-Explicitly surfaces where evidence is incomplete or ambiguous, data completeness %, baseline strength, and material unknown factors.
+### 7. ⏳ Temporal Change Detection
+A three-phase reconstruction of how behaviour evolved:
 
-### 11. Smart Evidence Pack & Export
-Generates downloadable, court-defensible investigation packages in:
-- **JSON**: Machine-readable full investigation payload.
-- **HTML**: Standalone printable executive dossier.
-- **CSV**: Filtered ledger of connected transactions.
+```
+ PHASE 1: BEFORE        PHASE 2: CHANGE EVENT       PHASE 3: AFTER
+ Stable spending   ───▶  New beneficiary added  ───▶  Rapid high-value
+ envelope                (timestamped)                outflow transfers
+```
 
-### 12. Investigator Feedback Loop
-Human reviewer dispositions recorded in tamper-evident SQLite audit logs:
-- `Confirmed Explained Activity`
-- `Needs Further Review`
-- `No Material Concern`
-- `Escalated`
+### 8. 🚦 Investigation Priority Engine
+Deterministic triage into **`URGENT` · `HIGH` · `MEDIUM` · `LOW`**:
+
+$$\text{Priority} = f(\text{deviation magnitude},\ \text{rules count},\ \text{connected txns},\ \text{confidence},\ \text{recency})$$
+
+### 9. 🧩 Case Similarity Engine
+Matches the current pattern against historical synthetic cases and shows past dispositions and investigator takeaways:
+
+| Case | Match | Pattern |
+|---|---|---|
+| `CASE-102` | **88%** | Nocturnal rapid IMPS drain |
+| `CASE-214` | **76%** | Rapid account drain |
+
+### 10. 🌫️ Uncertainty Center & Responsible AI
+The system is honest about what it *doesn't* know. It shows data completeness, baseline strength, and the material unknowns, so reviewers never over-trust a clean-looking score.
+
+### 11. 📦 Smart Evidence Pack & Export
+
+| Format | Use |
+|---|---|
+| **JSON** | Full machine-readable investigation payload |
+| **HTML** | Standalone, printable executive dossier |
+| **CSV** | Filtered ledger of connected transactions |
+
+### 12. ✅ Investigator Feedback Loop
+Reviewer dispositions are written to **tamper-evident SQLite audit logs** (SHA-256 sealed):
+
+`Confirmed Explained Activity` · `Needs Further Review` · `No Material Concern` · `Escalated`
 
 ---
 
-## ⚖️ The 6 Deterministic PS06 Risk Rules
+## ⚖️ The 6 Deterministic PS06 Rules
 
-| Rule ID | Rule Name | Core Category | Deterministic Detection Threshold |
+| Rule ID | Name | Category | Detection Threshold |
 |---|---|---|---|
-| **RULE-NEW-PAYEE-BURST** | **Rapid Outflow After Payee Addition** | Beneficiary Exposure | Transfer initiated within 2 hours of beneficiary registration. |
-| **RULE-LARGE-TRANSFER** | **High-Value Transfer Deviation** | Amount Divergence | Amount $> 3.5\times$ customer mean AND $> \text{mean} + 2.5 \text{ StdDev}$. |
-| **RULE-RAPID-VELOCITY** | **Unusual Transaction Frequency Burst** | Frequency Spike | $\ge 3$ transactions within a 60-minute sliding window. |
-| **RULE-ODD-HOURS** | **Circadian Rhythm Deviation** | Circadian Anomaly | Outbound transfer between 23:00 and 05:00 for daytime transactors. |
-| **RULE-CHANNEL-ANOMALY** | **Atypical Payment Channel Switching** | Channel Anomaly | Channel rarely used ($<10\%$ in history) combined with elevated amount. |
-| **RULE-ROUND-AMOUNT** | **Structured Round Amount Pattern** | Structuring Pattern | Exact multiple of ₹5,000 and $> ₹10,000$. |
+| `RULE-NEW-PAYEE-BURST` | Rapid Outflow After Payee Addition | Beneficiary Exposure | Transfer within **2 hours** of beneficiary registration |
+| `RULE-LARGE-TRANSFER` | High-Value Transfer Deviation | Amount Divergence | Amount **> 3.5× mean** AND **> mean + 2.5 σ** |
+| `RULE-RAPID-VELOCITY` | Unusual Transaction Frequency Burst | Frequency Spike | **≥ 3 transactions** in a 60-minute sliding window |
+| `RULE-ODD-HOURS` | Circadian Rhythm Deviation | Circadian Anomaly | Outbound transfer **23:00–05:00** for daytime transactors |
+| `RULE-CHANNEL-ANOMALY` | Atypical Payment Channel Switching | Channel Anomaly | Channel used **< 10%** of history, combined with elevated amount |
+| `RULE-ROUND-AMOUNT` | Structured Round Amount Pattern | Structuring Pattern | Exact multiple of **₹5,000** and **> ₹10,000** |
+
+Every rule is transparent, reproducible, and cited by ID in the evidence chain.
 
 ---
 
-## 🔮 Future Innovation Roadmap
+## 🎬 Walkthrough: One Case, Start to Finish
 
-| Phase | Horizon | Focus Area | Status | Key Deliverables |
-|---|---|---|---|---|
-| **Phase 1** | Immediate | **Enhanced Behavioural Baselines** | **IMPLEMENTED** | Adaptive baselines (90d vs 7d), Customer Risk Profile, Circadian active windows, Normal Case Guarantee. |
-| **Phase 2** | Immediate | **Investigation Graph & Clustering** | **IMPLEMENTED** | Entity graph mapping, Pattern clustering, Temporal evolution (Before/Change/After), Priority engine. |
-| **Phase 3** | Immediate | **Investigator Copilot & Explainability** | **IMPLEMENTED** | Grounded Copilot assistant, 6-step Explainability Stack, Explainable query mode, Rule library modal. |
-| **Phase 4** | Immediate | **Case Similarity & Human Feedback** | **IMPLEMENTED** | Pattern similarity matching, Non-accusatory reviewer dispositions, Smart Evidence Pack export (HTML/JSON/CSV). |
-| **Phase 5** | Future Vision | **Enterprise Risk Operations Integration** | *Planned Concept* | Multi-tenant core banking webhooks, Kafka streaming event-sinks, federated learning on anonymized baseline shifts, and cross-institution beneficiary reputation networks. |
+> *An illustrative scenario built from the platform's synthetic data patterns.*
 
----
-
-## 🛠️ Technology Stack
-
-- **Backend**: Python 3.12, FastAPI, Uvicorn, SQLite3, Google GenAI SDK (`google-genai`), NumPy, Pydantic.
-- **Frontend**: React 18, Vite, Tailwind CSS, Lucide React, Recharts, Axios.
-- **Data Persistence**: SQLite (`database/transactionguard.db`) with dynamic schema migration and cryptographically sealed audit logging (`sha256`).
-- **Explainability**: Deterministic rules engine + Gemini 1.5 Flash grounded prompt synthesis + Local Copilot.
+1. **Before:** a customer's spending is stable and daytime-heavy across the 90-day baseline.
+2. **Change event:** a new beneficiary is added at an unusual hour.
+3. **After:** rapid, high-value IMPS transfers follow within the 2-hour window.
+4. **TransactionGuard responds:**
+   - Verdict → `YES — INVESTIGATION RECOMMENDED`
+   - Rules cited → `RULE-NEW-PAYEE-BURST`, `RULE-RAPID-VELOCITY`, `RULE-ODD-HOURS`
+   - Baseline → `BASELINE CHANGE DETECTED` (~4.46× upward shift)
+   - Similar history → `CASE-102` (88% match)
+   - Unknowns flagged → customer intent, external contract existence
+5. **The analyst** reviews the graph, asks the Copilot what to check first, records a disposition, and exports the HTML dossier. **No accusation was ever made by the system.**
 
 ---
 
-## ⚖️ License & Ethical AI Disclosure
+## 🏆 Why TransactionGuard Is Different
 
-Built for **NexusTiq24 — Track PS06 (Banking: Transaction Risk Investigation Assistant)**.
-All customer identities and financial transactions within the synthetic dataset are entirely fictitious and engineered for algorithmic benchmark evaluation.
+| Typical risk tool | TransactionGuard AI |
+|---|---|
+| Opaque score | 6-step explainability stack with rule citations |
+| "Fraud detected" | Non-accusatory, human-final language only |
+| LLM may hallucinate | Grounded in local data, with deterministic fallback |
+| Flags everything | **Normal Case Guarantee** reduces false alarms |
+| No history | Case similarity with past dispositions |
+| Editable logs | SHA-256 tamper-evident audit trail |
+| Overconfident | Uncertainty Center shows what is *not* known |
+| Hard to demo | `pip install` + `python app.py`, one port |
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Backend** | Python 3.12, FastAPI, Uvicorn, Pydantic, NumPy |
+| **AI** | Google GenAI SDK (`google-genai`), Gemini 1.5 Flash (grounded prompt synthesis), local deterministic Copilot |
+| **Frontend** | React 18, Vite, Tailwind CSS, Lucide React, Recharts, Axios |
+| **Persistence** | SQLite (`database/transactionguard.db`), dynamic schema migration, SHA-256 sealed audit logs |
+| **Explainability** | Deterministic rules engine + grounded narration |
+
+---
+
+## 🔮 Roadmap
+
+| Phase | Focus | Status | Deliverables |
+|---|---|---|---|
+| **1** | Enhanced Behavioural Baselines | ✅ Implemented | Adaptive baselines (90d vs 7d), Customer Risk Profile, circadian windows, Normal Case Guarantee |
+| **2** | Investigation Graph & Clustering | ✅ Implemented | Entity graph, pattern clustering, temporal evolution, priority engine |
+| **3** | Copilot & Explainability | ✅ Implemented | Grounded Copilot, 6-step stack, explainable query mode, rule library modal |
+| **4** | Case Similarity & Human Feedback | ✅ Implemented | Similarity matching, non-accusatory dispositions, Evidence Pack export |
+| **5** | Enterprise Risk Operations Integration | 🧭 Planned | Multi-tenant core-banking webhooks, Kafka event sinks, federated learning on anonymized baseline shifts, cross-institution beneficiary reputation networks |
+
+---
+
+## 📜 Ethics & Data Disclosure
+
+Built for **NexusTiq24, Track PS06 (Banking: Transaction Risk Investigation Assistant)**.
+
+All customer identities and financial transactions in the dataset are **entirely synthetic and fictitious**, engineered for algorithmic benchmark evaluation. No real customer data is used.
+
+<div align="center">
+
+**🛡️ Find the pattern. Show the evidence. Keep the decision human.**
+
+</div>
